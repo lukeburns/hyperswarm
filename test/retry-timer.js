@@ -1,6 +1,6 @@
 const test = require('brittle')
 const crypto = require('hypercore-crypto')
-const { isLinux } = require('which-runtime')
+const { ml_kem512 } = require('@noble/post-quantum/ml-kem.js')
 const { timeout } = require('./helpers')
 
 const RetryTimer = require('../lib/retry-timer')
@@ -8,6 +8,8 @@ const PeerInfo = require('../lib/peer-info')
 
 const BACKOFFS = [50, 150, 250, 350]
 const MAX_JITTER = 20
+
+const isLinux = process.platform === 'linux'
 
 // Windows and Mac CI are slow, running on Linux only is enough
 test('retry timer - proven peer reinsertion', { skip: !isLinux }, async (t) => {
@@ -82,7 +84,7 @@ test('retry timer - does not retry banned peers', async (t) => {
 
 function randomPeerInfo() {
   return new PeerInfo({
-    publicKey: crypto.randomBytes(32)
+    publicKey: crypto.randomBytes(ml_kem512.lengths.publicKey)
   })
 }
 

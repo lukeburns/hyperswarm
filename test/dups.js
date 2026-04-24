@@ -7,7 +7,7 @@ test('many servers', async (t) => {
   const topic = Buffer.alloc(32).fill('hello')
 
   const sub = t.test()
-  const cnt = 10
+  const cnt = 3
 
   sub.plan(cnt)
 

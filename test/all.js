@@ -7,16 +7,16 @@ async function runTests() {
 
   test.pause()
 
-  await import('./bulk-timer.js')
-  await import('./chaos.js')
-  await import('./dups.js')
+  await import('./update.js')
+  await import('./stats.js')
   await import('./firewall.js')
   await import('./peer-join.js')
-  await import('./retry-timer.js')
-  await import('./suspend.js')
-  await import('./stats.js')
   await import('./swarm.js')
-  await import('./update.js')
+  await import('./dups.js')
+  await import('./retry-timer.js')
+  await import('./bulk-timer.js')
+  await import('./suspend.js')
+  await import('./chaos.js')
 
   test.resume()
 }
