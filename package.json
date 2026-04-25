@@ -1,6 +1,6 @@
 {
   "name": "@lukeburns/hyperswarm",
-  "version": "4.17.1",
+  "version": "4.18.0",
   "description": "A distributed networking stack for connecting peers",
   "files": [
     "index.js",
@@ -19,7 +19,7 @@
   "dependencies": {
     "b4a": "^1.3.1",
     "bare-events": "^2.2.0",
-    "hyperdht": "npm:@lukeburns/hyperdht@^6.30.0",
+    "hyperdht": "npm:@lukeburns/hyperdht@^6.31.1",
     "safety-catch": "^1.0.2",
     "shuffled-priority-queue": "^2.1.0",
     "streamx": "^2.22.1",
