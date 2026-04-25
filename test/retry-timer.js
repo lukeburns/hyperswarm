@@ -1,6 +1,5 @@
 const test = require('brittle')
-const crypto = require('hypercore-crypto')
-const { ml_kem512 } = require('@noble/post-quantum/ml-kem.js')
+const DHT = require('hyperdht')
 const { timeout } = require('./helpers')
 
 const RetryTimer = require('../lib/retry-timer')
@@ -84,7 +83,7 @@ test('retry timer - does not retry banned peers', async (t) => {
 
 function randomPeerInfo() {
   return new PeerInfo({
-    publicKey: crypto.randomBytes(ml_kem512.lengths.publicKey)
+    publicKey: DHT.keyPair().publicKey
   })
 }
 

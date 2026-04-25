@@ -1,5 +1,5 @@
 const test = require('brittle')
-const crypto = require('hypercore-crypto')
+const { randomBytes } = require('crypto')
 const createTestnet = require('hyperdht/testnet')
 const { timeout } = require('./helpers')
 
@@ -58,7 +58,7 @@ test('chaos - recovers after random disconnections (takes ~60s)', async (t) => {
   }
 
   for (let t = 0; t < NUM_TOPICS; t++) {
-    const tbuf = crypto.randomBytes(32)
+    const tbuf = randomBytes(32)
     for (const swarm of swarms) {
       const peers = peersBySwarm.get(swarm)
       for (const s of swarms) {
