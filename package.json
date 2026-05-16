@@ -1,6 +1,6 @@
 {
   "name": "@lukeburns/hyperswarm",
-  "version": "4.18.0",
+  "version": "4.18.1",
   "description": "A distributed networking stack for connecting peers",
   "files": [
     "index.js",
